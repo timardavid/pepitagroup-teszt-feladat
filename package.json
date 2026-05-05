@@ -1,0 +1,13 @@
+{
+  "name": "pepitagroup-teszt-feladat",
+  "version": "1.0.0",
+  "description": "Pepita Group frontend test — Collections & Tickets sitebuild",
+  "scripts": {
+    "sass": "sass scss/main.scss css/main.css --style=expanded",
+    "watch": "sass --watch scss/main.scss:css/main.css",
+    "build": "sass scss/main.scss css/main.css --style=compressed --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "^1.77.0"
+  }
+}

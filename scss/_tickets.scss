@@ -1,0 +1,291 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.tickets-page {
+  @include container;
+  padding-top: $space-xl;
+  padding-bottom: $space-3xl;
+
+  @include respond-to(lg) {
+    display: flex;
+    gap: $space-xl;
+    align-items: flex-start;
+    padding-top: $space-xxl;
+  }
+}
+
+// ─── Left column ──────────────────────────────────────────────────────────────
+.tickets-main {
+  flex: 1;
+  min-width: 0;
+}
+
+// Hero
+.tickets-hero {
+  margin-bottom: $space-xl;
+
+  &__eyebrow {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: $color-primary;
+    margin-bottom: $space-sm;
+  }
+
+  &__title {
+    font-size: $font-size-xxl;
+    font-weight: $font-weight-black;
+    color: $color-black;
+    line-height: $line-height-tight;
+    margin-bottom: $space-sm;
+
+    @include respond-to(md) {
+      font-size: $font-size-hero;
+    }
+  }
+
+  &__subtitle {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+    font-size: $font-size-sm;
+    color: $color-gray;
+    font-weight: $font-weight-medium;
+
+    &::before {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: $color-success;
+      flex-shrink: 0;
+    }
+  }
+}
+
+// Date tabs
+.tickets-tabs {
+  display: flex;
+  border-bottom: 2px solid $border-color;
+  margin-bottom: $space-xl;
+  gap: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.tickets-tab {
+  @include button-reset;
+  @include focus-ring;
+  padding: $space-md $space-md;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-gray;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: color $transition-base, border-color $transition-base;
+
+  @include respond-to(md) {
+    font-size: $font-size-base;
+    padding: $space-md $space-lg;
+  }
+
+  &:hover { color: $color-black; }
+
+  &.is-active {
+    color: $color-black;
+    border-bottom-color: $color-black;
+  }
+}
+
+// Section title
+.tickets-section {
+  &__label {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: $color-gray;
+    margin-bottom: $space-md;
+  }
+}
+
+// Ticket row
+.ticket-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-md 0;
+  border-bottom: 1px solid $border-color;
+  gap: $space-md;
+  transition: background-color $transition-base;
+
+  &:last-child { border-bottom: none; }
+
+  &__info { flex: 1; }
+
+  &__name {
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $color-black;
+  }
+
+  &__desc {
+    font-size: $font-size-xs;
+    color: $color-gray;
+    margin-top: 2px;
+  }
+
+  &__price {
+    font-size: $font-size-sm;
+    color: $color-gray;
+    margin-top: 3px;
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+    flex-shrink: 0;
+  }
+}
+
+// Quantity control
+.qty-btn {
+  @include button-reset;
+  @include flex-center;
+  @include focus-ring;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid $border-color;
+  border-radius: 50%;
+  color: $color-black;
+  font-size: 18px;
+  line-height: 1;
+  transition: border-color $transition-base, color $transition-base, background-color $transition-base;
+
+  &:hover:not(:disabled) {
+    border-color: $color-primary;
+    color: $color-primary;
+    background-color: $color-primary-light;
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+}
+
+.qty-value {
+  min-width: 28px;
+  text-align: center;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: $color-black;
+  transition: color $transition-base;
+
+  &.is-changed {
+    color: $color-primary;
+  }
+}
+
+// ─── Right column — Order summary ─────────────────────────────────────────────
+.tickets-aside {
+  @include respond-to(lg) {
+    width: 320px;
+    flex-shrink: 0;
+    position: sticky;
+    top: calc(#{$header-height-desktop} + #{$space-lg});
+  }
+}
+
+.tickets-summary-card {
+  background-color: $color-bg-soft;
+  border: 1px solid $border-color;
+  border-radius: $border-radius-lg;
+  padding: $space-xl;
+  margin-top: $space-xl;
+
+  @include respond-to(lg) {
+    margin-top: 0;
+    @include shadow-sm;
+  }
+
+  &__heading {
+    font-size: $font-size-base;
+    font-weight: $font-weight-bold;
+    color: $color-black;
+    margin-bottom: $space-lg;
+    padding-bottom: $space-md;
+    border-bottom: 1px solid $border-color;
+  }
+}
+
+.summary-row {
+  @include flex-between;
+  padding: $space-xs 0;
+  gap: $space-md;
+
+  &__label { font-size: $font-size-sm; color: $color-gray; }
+  &__value { font-size: $font-size-sm; font-weight: $font-weight-semibold; color: $color-black; }
+
+  &--total {
+    padding-top: $space-md;
+    margin-top: $space-sm;
+    border-top: 2px solid $color-black;
+
+    .summary-row__label {
+      font-size: $font-size-base;
+      font-weight: $font-weight-bold;
+      color: $color-black;
+    }
+
+    .summary-row__value {
+      font-size: $font-size-xl;
+      font-weight: $font-weight-black;
+      color: $color-black;
+    }
+  }
+}
+
+.btn-primary-full {
+  @include btn-primary;
+  width: 100%;
+  padding: $space-md $space-lg;
+  font-size: $font-size-base;
+  border-radius: $border-radius-md;
+  margin-top: $space-lg;
+  white-space: nowrap;
+
+  @include respond-to(md) {
+    font-size: $font-size-base;
+    padding: 18px $space-lg;
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+}
+
+.summary-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-xs;
+  margin-top: $space-md;
+  font-size: $font-size-xs;
+  color: $color-gray;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+}

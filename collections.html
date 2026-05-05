@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collections — Museum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Overlay -->
+  <div class="menu-overlay" id="menuOverlay" aria-hidden="true"></div>
+
+  <!-- Offcanvas menu -->
+  <nav class="offcanvas-menu" id="offcanvasMenu" aria-label="Main navigation" aria-hidden="true" inert>
+    <div class="offcanvas-menu__header">
+      <span class="offcanvas-menu__title">Menu</span>
+      <button class="offcanvas-menu__close" id="menuClose" aria-label="Close menu">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="offcanvas-menu__search">
+      <div class="offcanvas-menu__search-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+        </svg>
+        <input class="offcanvas-menu__search-input" type="search" placeholder="Search" aria-label="Search" />
+      </div>
+    </div>
+    <ul class="offcanvas-menu__nav" role="list">
+      <li class="offcanvas-menu__nav-item">
+        <a href="#" class="offcanvas-menu__nav-link">
+          <span class="offcanvas-menu__nav-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
+          </span>
+          Exhibitions &amp; Events
+        </a>
+      </li>
+      <li class="offcanvas-menu__nav-item">
+        <a href="#" class="offcanvas-menu__nav-link">
+          <span class="offcanvas-menu__nav-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" /></svg>
+          </span>
+          Artists &amp; Artworks
+        </a>
+      </li>
+      <li class="offcanvas-menu__nav-item">
+        <a href="collections.html" class="offcanvas-menu__nav-link is-active">
+          <span class="offcanvas-menu__nav-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" /></svg>
+          </span>
+          Collections
+        </a>
+      </li>
+      <li class="offcanvas-menu__nav-item">
+        <a href="tickets.html" class="offcanvas-menu__nav-link">
+          <span class="offcanvas-menu__nav-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 0 1 0 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 0 1 0-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375Z" /></svg>
+          </span>
+          Plan Your Visit
+        </a>
+      </li>
+      <li class="offcanvas-menu__nav-item">
+        <a href="#" class="offcanvas-menu__nav-link">
+          <span class="offcanvas-menu__nav-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Zm6-10.125a1.875 1.875 0 1 1-3.75 0 1.875 1.875 0 0 1 3.75 0Zm1.294 6.336a6.721 6.721 0 0 1-3.17.789 6.721 6.721 0 0 1-3.17-.789 3.376 3.376 0 0 1 6.34 0Z" /></svg>
+          </span>
+          Become a Member
+        </a>
+      </li>
+      <li class="offcanvas-menu__nav-item">
+        <a href="#" class="offcanvas-menu__nav-link">
+          <span class="offcanvas-menu__nav-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 1 0 9.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1 1 14.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" /></svg>
+          </span>
+          Shop
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="collections.html" class="site-header__logo" aria-label="Museum home">
+        <span class="site-header__logo-mark" aria-hidden="true">M</span>
+        <span class="site-header__logo-name">Museum</span>
+      </a>
+
+      <nav class="site-header__nav" aria-label="Primary navigation">
+        <a href="#" class="site-header__nav-link">Exhibitions</a>
+        <a href="#" class="site-header__nav-link">Artists</a>
+        <a href="collections.html" class="site-header__nav-link is-active">Collections</a>
+        <a href="tickets.html" class="site-header__nav-link">Plan Your Visit</a>
+        <a href="#" class="site-header__nav-link">Shop</a>
+      </nav>
+
+      <span class="site-header__title" aria-hidden="true">Collections</span>
+
+      <div class="site-header__actions">
+        <button class="site-header__menu-btn" id="menuOpen" aria-label="Open menu" aria-expanded="false" aria-controls="offcanvasMenu">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main id="main-content" class="collections-page">
+
+    <!-- Hero search -->
+    <section class="collections-hero">
+      <div class="collections-hero__inner">
+        <p class="collections-hero__label">Explore</p>
+        <h1 class="collections-hero__heading">Collections</h1>
+        <form class="collections-hero__search-wrap" role="search">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+          </svg>
+          <input class="collections-hero__input" type="search" placeholder="Search the collection…" aria-label="Search the collection" />
+        </form>
+      </div>
+    </section>
+
+    <!-- Layout: sidebar + grid -->
+    <div class="collections-layout">
+
+      <!-- Desktop sidebar -->
+      <aside class="collections-sidebar" aria-label="Filter by category">
+        <p class="collections-sidebar__heading">Category</p>
+        <ul role="list">
+          <li><button class="sidebar-filter is-active" type="button">All <span class="sidebar-filter__count">1,240</span></button></li>
+          <li><button class="sidebar-filter" type="button">Paintings <span class="sidebar-filter__count">342</span></button></li>
+          <li><button class="sidebar-filter" type="button">Sculptures <span class="sidebar-filter__count">74</span></button></li>
+          <li><button class="sidebar-filter" type="button">Drawings <span class="sidebar-filter__count">198</span></button></li>
+          <li><button class="sidebar-filter" type="button">Photography <span class="sidebar-filter__count">318</span></button></li>
+          <li><button class="sidebar-filter" type="button">Prints <span class="sidebar-filter__count">164</span></button></li>
+          <li><button class="sidebar-filter" type="button">Decorative Art <span class="sidebar-filter__count">144</span></button></li>
+        </ul>
+      </aside>
+
+      <!-- Main area -->
+      <div class="collections-main">
+
+        <!-- Mobile chips -->
+        <div class="collections-chips" role="group" aria-label="Filter by category">
+          <button class="filter-chip is-active" type="button">All</button>
+          <button class="filter-chip" type="button">Paintings</button>
+          <button class="filter-chip" type="button">Sculptures</button>
+          <button class="filter-chip" type="button">Drawings</button>
+          <button class="filter-chip" type="button">Photography</button>
+          <button class="filter-chip" type="button">Prints</button>
+          <button class="filter-chip" type="button">Decorative Art</button>
+        </div>
+
+        <!-- Meta row -->
+        <div class="collections-meta">
+          <p class="collections-meta__count">1,240 works</p>
+          <label class="collections-meta__sort">
+            Sort:
+            <select aria-label="Sort collections">
+              <option>Newest</option>
+              <option>A – Z</option>
+              <option>Most viewed</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Grid -->
+        <div class="collections-grid">
+
+          <a href="#" class="collection-card">
+            <div class="collection-card__image-wrap">
+              <img class="collection-card__image" src="https://picsum.photos/seed/ancient/400/400" alt="Ancient Art" loading="lazy" width="400" height="400" />
+              <div class="collection-card__overlay" aria-hidden="true">
+                <span class="collection-card__overlay-text">View collection</span>
+              </div>
+            </div>
+            <div class="collection-card__body">
+              <p class="collection-card__title">Ancient Art</p>
+              <p class="collection-card__count">142 works</p>
+            </div>
+          </a>
+
+          <a href="#" class="collection-card">
+            <div class="collection-card__image-wrap">
+              <img class="collection-card__image" src="https://picsum.photos/seed/modernart/400/400" alt="Modern Art" loading="lazy" width="400" height="400" />
+              <div class="collection-card__overlay" aria-hidden="true">
+                <span class="collection-card__overlay-text">View collection</span>
+              </div>
+            </div>
+            <div class="collection-card__body">
+              <p class="collection-card__title">Modern Art</p>
+              <p class="collection-card__count">289 works</p>
+            </div>
+          </a>
+
+          <a href="#" class="collection-card">
+            <div class="collection-card__image-wrap">
+              <img class="collection-card__image" src="https://picsum.photos/seed/impressionism/400/400" alt="Impressionism" loading="lazy" width="400" height="400" />
+              <div class="collection-card__overlay" aria-hidden="true">
+                <span class="collection-card__overlay-text">View collection</span>
+              </div>
+            </div>
+            <div class="collection-card__body">
+              <p class="collection-card__title">Impressionism</p>
+              <p class="collection-card__count">96 works</p>
+            </div>
+          </a>
+
+          <a href="#" class="collection-card">
+            <div class="collection-card__image-wrap">
+              <img class="collection-card__image" src="https://picsum.photos/seed/photoart/400/400" alt="Photography" loading="lazy" width="400" height="400" />
+              <div class="collection-card__overlay" aria-hidden="true">
+                <span class="collection-card__overlay-text">View collection</span>
+              </div>
+            </div>
+            <div class="collection-card__body">
+              <p class="collection-card__title">Photography</p>
+              <p class="collection-card__count">318 works</p>
+            </div>
+          </a>
+
+          <a href="#" class="collection-card">
+            <div class="collection-card__image-wrap">
+              <img class="collection-card__image" src="https://picsum.photos/seed/sculpture/400/400" alt="Sculptures" loading="lazy" width="400" height="400" />
+              <div class="collection-card__overlay" aria-hidden="true">
+                <span class="collection-card__overlay-text">View collection</span>
+              </div>
+            </div>
+            <div class="collection-card__body">
+              <p class="collection-card__title">Sculptures</p>
+              <p class="collection-card__count">74 works</p>
+            </div>
+          </a>
+
+          <a href="#" class="collection-card">
+            <div class="collection-card__image-wrap">
+              <img class="collection-card__image" src="https://picsum.photos/seed/asianart/400/400" alt="Asian Art" loading="lazy" width="400" height="400" />
+              <div class="collection-card__overlay" aria-hidden="true">
+                <span class="collection-card__overlay-text">View collection</span>
+              </div>
+            </div>
+            <div class="collection-card__body">
+              <p class="collection-card__title">Asian Art</p>
+              <p class="collection-card__count">211 works</p>
+            </div>
+          </a>
+
+          <a href="#" class="collection-card">
+            <div class="collection-card__image-wrap">
+              <img class="collection-card__image" src="https://picsum.photos/seed/baroque/400/400" alt="Baroque" loading="lazy" width="400" height="400" />
+              <div class="collection-card__overlay" aria-hidden="true">
+                <span class="collection-card__overlay-text">View collection</span>
+              </div>
+            </div>
+            <div class="collection-card__body">
+              <p class="collection-card__title">Baroque</p>
+              <p class="collection-card__count">88 works</p>
+            </div>
+          </a>
+
+          <a href="#" class="collection-card">
+            <div class="collection-card__image-wrap">
+              <img class="collection-card__image" src="https://picsum.photos/seed/decorative/400/400" alt="Decorative Art" loading="lazy" width="400" height="400" />
+              <div class="collection-card__overlay" aria-hidden="true">
+                <span class="collection-card__overlay-text">View collection</span>
+              </div>
+            </div>
+            <div class="collection-card__body">
+              <p class="collection-card__title">Decorative Art</p>
+              <p class="collection-card__count">144 works</p>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Overlay
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: $color-bg-overlay;
+  z-index: 200;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity $transition-menu, visibility $transition-menu;
+
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+// Offcanvas menu — slides in from left
+.offcanvas-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: $menu-width-mobile;
+  background-color: $color-primary;
+  color: #fff;
+  z-index: 300;
+  transform: translateX(-100%);
+  transition: transform $transition-menu;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+
+  @include respond-to(md) {
+    width: $menu-width-desktop;
+  }
+
+  &.is-open {
+    transform: translateX(0);
+  }
+
+  &__header {
+    @include flex-between;
+    padding: $space-md $space-lg;
+    flex-shrink: 0;
+    min-height: $header-height-mobile;
+
+    @include respond-to(md) {
+      min-height: $header-height-desktop;
+      padding: $space-md $space-xl;
+    }
+  }
+
+  &__title {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  &__close {
+    @include button-reset;
+    @include flex-center;
+    width: 40px;
+    height: 40px;
+    color: #fff;
+    border-radius: $border-radius-sm;
+
+    svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    &:hover {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    &:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.8);
+      outline-offset: 2px;
+    }
+  }
+
+  // Search bar
+  &__search {
+    padding: 0 $space-lg $space-lg;
+
+    @include respond-to(md) {
+      padding: 0 $space-xl $space-xl;
+    }
+  }
+
+  &__search-wrap {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    border-radius: $border-radius-md;
+    padding: $space-sm $space-md;
+    transition: border-color $transition-base, background-color $transition-base;
+
+    &:focus-within {
+      border-color: rgba(255, 255, 255, 0.7);
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    svg {
+      width: 18px;
+      height: 18px;
+      color: rgba(255, 255, 255, 0.7);
+      flex-shrink: 0;
+    }
+  }
+
+  &__search-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: $font-size-base;
+    color: #fff;
+    font-family: inherit;
+
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+  }
+
+  // Nav
+  &__nav {
+    flex: 1;
+    padding: 0;
+  }
+
+  &__nav-item {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+    &:last-child {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+  }
+
+  &__nav-link {
+    display: flex;
+    align-items: center;
+    gap: $space-md;
+    padding: $space-md $space-lg;
+    color: #fff;
+    font-size: $font-size-base;
+    font-weight: $font-weight-medium;
+    transition: background-color $transition-base, opacity $transition-base;
+
+    @include respond-to(md) {
+      padding: $space-md $space-xl;
+      font-size: $font-size-lg;
+    }
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.12);
+    }
+
+    &.is-active {
+      font-weight: $font-weight-bold;
+    }
+  }
+
+  &__nav-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.9;
+
+    svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+}
+
+// Lock body scroll when menu is open
+body.menu-open {
+  overflow: hidden;
+}

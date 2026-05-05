@@ -1,0 +1,342 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.collections-page {
+  padding-bottom: $space-3xl;
+}
+
+// ─── Hero search ──────────────────────────────────────────────────────────────
+.collections-hero {
+  background-color: $color-bg-soft;
+  border-bottom: 1px solid $border-color;
+
+  &__inner {
+    @include container;
+    padding-top: $space-xl;
+    padding-bottom: $space-xl;
+
+    @include respond-to(md) {
+      padding-top: $space-3xl;
+      padding-bottom: $space-3xl;
+    }
+  }
+
+  &__label {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: $color-primary;
+    margin-bottom: $space-sm;
+  }
+
+  &__heading {
+    font-size: $font-size-xxl;
+    font-weight: $font-weight-black;
+    color: $color-black;
+    line-height: $line-height-tight;
+    margin-bottom: $space-lg;
+
+    @include respond-to(md) {
+      font-size: $font-size-hero;
+    }
+  }
+
+  &__search-wrap {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+    background-color: $color-bg;
+    border: 1.5px solid $border-color;
+    border-radius: $border-radius-lg;
+    padding: $space-sm $space-md;
+    width: 100%;
+    max-width: 560px;
+    transition: border-color $transition-base, box-shadow $transition-base;
+    @include shadow-sm;
+
+    &:focus-within {
+      border-color: $color-primary;
+      box-shadow: 0 0 0 3px rgba($color-primary, 0.12);
+    }
+
+    svg {
+      width: 20px;
+      height: 20px;
+      color: $color-gray;
+      flex-shrink: 0;
+    }
+  }
+
+  &__input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: $font-size-base;
+    color: $color-black;
+    background: transparent;
+    padding: $space-xs 0;
+
+    &::placeholder { color: $color-gray-mid; }
+  }
+
+}
+
+// ─── Layout wrapper ───────────────────────────────────────────────────────────
+.collections-layout {
+  @include container;
+  padding-top: $space-xl;
+
+  @include respond-to(lg) {
+    display: flex;
+    gap: $space-xl;
+    align-items: flex-start;
+  }
+}
+
+// ─── Sidebar (desktop only) ───────────────────────────────────────────────────
+.collections-sidebar {
+  display: none;
+
+  @include respond-to(lg) {
+    display: block;
+    width: $sidebar-width;
+    flex-shrink: 0;
+    position: sticky;
+    top: calc(#{$header-height-desktop} + #{$space-lg});
+  }
+
+  &__heading {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: $color-gray;
+    margin-bottom: $space-md;
+  }
+}
+
+.sidebar-filter {
+  @include button-reset;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: $space-sm $space-sm;
+  border-radius: $border-radius-md;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-gray;
+  transition: color $transition-base, background-color $transition-base;
+  @include focus-ring;
+
+  &:hover {
+    color: $color-black;
+    background-color: $color-bg-soft;
+  }
+
+  &.is-active {
+    color: $color-primary;
+    background-color: $color-primary-light;
+    font-weight: $font-weight-semibold;
+  }
+
+  &__count {
+    font-size: $font-size-xs;
+    color: $color-gray-mid;
+    font-weight: $font-weight-regular;
+  }
+}
+
+// ─── Main content ─────────────────────────────────────────────────────────────
+.collections-main {
+  flex: 1;
+  min-width: 0;
+}
+
+// Mobile filter chips
+.collections-chips {
+  display: flex;
+  gap: $space-sm;
+  overflow-x: auto;
+  padding-bottom: $space-md;
+  margin-bottom: $space-md;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+
+  @include respond-to(lg) { display: none; }
+}
+
+.filter-chip {
+  @include button-reset;
+  @include focus-ring;
+  flex-shrink: 0;
+  padding: 6px $space-md;
+  border: 1.5px solid $border-color;
+  border-radius: 100px;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-gray;
+  background-color: $color-bg;
+  transition: all $transition-base;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $color-primary;
+    color: $color-primary;
+  }
+
+  &.is-active {
+    border-color: $color-primary;
+    background-color: $color-primary;
+    color: #fff;
+  }
+}
+
+// Results meta
+.collections-meta {
+  @include flex-between;
+  margin-bottom: $space-lg;
+
+  &__count {
+    font-size: $font-size-sm;
+    color: $color-gray;
+  }
+
+  &__sort {
+    display: flex;
+    align-items: center;
+    gap: $space-xs;
+    font-size: $font-size-sm;
+    color: $color-gray;
+    cursor: pointer;
+    @include focus-ring;
+
+    select {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: $font-size-sm;
+      color: $color-black;
+      font-weight: $font-weight-medium;
+      cursor: pointer;
+      font-family: inherit;
+    }
+  }
+}
+
+// ─── Grid ─────────────────────────────────────────────────────────────────────
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-md;
+
+  @include respond-to(md) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-lg;
+  }
+
+  @include respond-to(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include respond-to(xl) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+// ─── Collection card ──────────────────────────────────────────────────────────
+.collection-card {
+  display: block;
+  border-radius: $border-radius-md;
+  overflow: hidden;
+  background-color: $color-bg;
+  @include shadow-sm;
+  transition: transform $transition-slow, box-shadow $transition-slow;
+  @include focus-ring;
+
+  &:hover {
+    transform: translateY(-4px);
+    @include shadow-md;
+  }
+
+  &__image-wrap {
+    position: relative;
+    padding-top: 100%;
+    background-color: $color-gray-light;
+    overflow: hidden;
+
+    // Shown when image fails to load
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23BDBDBD'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='1' d='m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z' /%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 40%;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    &.img-error::after {
+      opacity: 1;
+    }
+  }
+
+  &__image {
+    position: absolute;
+    inset: 0;
+    @include cover-image;
+    transition: transform 0.45s ease;
+  }
+
+  &:hover &__image {
+    transform: scale(1.06);
+  }
+
+  // Overlay on hover
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba($color-black, 0.7) 0%, transparent 55%);
+    opacity: 0;
+    transition: opacity $transition-slow;
+    display: flex;
+    align-items: flex-end;
+    padding: $space-md;
+  }
+
+  &:hover &__overlay {
+    opacity: 1;
+  }
+
+  &__overlay-text {
+    color: #fff;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  &__body {
+    padding: $space-sm $space-md $space-md;
+  }
+
+  &__title {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: $color-black;
+    @include truncate;
+  }
+
+  &__count {
+    font-size: $font-size-xs;
+    color: $color-gray;
+    margin-top: 3px;
+  }
+}

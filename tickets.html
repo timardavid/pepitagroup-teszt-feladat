@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan Your Visit — Museum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Overlay -->
+  <div class="menu-overlay" id="menuOverlay" aria-hidden="true"></div>
+
+  <!-- Offcanvas menu -->
+  <nav class="offcanvas-menu" id="offcanvasMenu" aria-label="Main navigation" aria-hidden="true" inert>
+    <div class="offcanvas-menu__header">
+      <span class="offcanvas-menu__title">Menu</span>
+      <button class="offcanvas-menu__close" id="menuClose" aria-label="Close menu">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="offcanvas-menu__search">
+      <div class="offcanvas-menu__search-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+        </svg>
+        <input class="offcanvas-menu__search-input" type="search" placeholder="Search" aria-label="Search" />
+      </div>
+    </div>
+    <ul class="offcanvas-menu__nav" role="list">
+      <li class="offcanvas-menu__nav-item">
+        <a href="#" class="offcanvas-menu__nav-link">
+          <span class="offcanvas-menu__nav-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
+          </span>
+          Exhibitions &amp; Events
+        </a>
+      </li>
+      <li class="offcanvas-menu__nav-item">
+        <a href="#" class="offcanvas-menu__nav-link">
+          <span class="offcanvas-menu__nav-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" /></svg>
+          </span>
+          Artists &amp; Artworks
+        </a>
+      </li>
+      <li class="offcanvas-menu__nav-item">
+        <a href="collections.html" class="offcanvas-menu__nav-link">
+          <span class="offcanvas-menu__nav-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" /></svg>
+          </span>
+          Collections
+        </a>
+      </li>
+      <li class="offcanvas-menu__nav-item">
+        <a href="tickets.html" class="offcanvas-menu__nav-link is-active">
+          <span class="offcanvas-menu__nav-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 0 1 0 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 0 1 0-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375Z" /></svg>
+          </span>
+          Plan Your Visit
+        </a>
+      </li>
+      <li class="offcanvas-menu__nav-item">
+        <a href="#" class="offcanvas-menu__nav-link">
+          <span class="offcanvas-menu__nav-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Zm6-10.125a1.875 1.875 0 1 1-3.75 0 1.875 1.875 0 0 1 3.75 0Zm1.294 6.336a6.721 6.721 0 0 1-3.17.789 6.721 6.721 0 0 1-3.17-.789 3.376 3.376 0 0 1 6.34 0Z" /></svg>
+          </span>
+          Become a Member
+        </a>
+      </li>
+      <li class="offcanvas-menu__nav-item">
+        <a href="#" class="offcanvas-menu__nav-link">
+          <span class="offcanvas-menu__nav-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 1 0 9.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1 1 14.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" /></svg>
+          </span>
+          Shop
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="collections.html" class="site-header__logo" aria-label="Museum home">
+        <span class="site-header__logo-mark" aria-hidden="true">M</span>
+        <span class="site-header__logo-name">Museum</span>
+      </a>
+
+      <nav class="site-header__nav" aria-label="Primary navigation">
+        <a href="#" class="site-header__nav-link">Exhibitions</a>
+        <a href="#" class="site-header__nav-link">Artists</a>
+        <a href="collections.html" class="site-header__nav-link">Collections</a>
+        <a href="tickets.html" class="site-header__nav-link is-active">Plan Your Visit</a>
+        <a href="#" class="site-header__nav-link">Shop</a>
+      </nav>
+
+      <span class="site-header__title" aria-hidden="true">Plan Your Visit</span>
+
+      <div class="site-header__actions">
+        <button class="site-header__menu-btn" id="menuOpen" aria-label="Open menu" aria-expanded="false" aria-controls="offcanvasMenu">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main id="main-content">
+    <div class="tickets-page">
+
+      <!-- Left: ticket selection -->
+      <div class="tickets-main">
+
+        <div class="tickets-hero">
+          <p class="tickets-hero__eyebrow">Museum Tickets</p>
+          <h1 class="tickets-hero__title">Plan Your Visit</h1>
+          <p class="tickets-hero__subtitle">Open Tuesday – Sunday, 10am – 6pm</p>
+        </div>
+
+        <!-- Date tabs -->
+        <div class="tickets-tabs" role="tablist" aria-label="Select visit date">
+          <button class="tickets-tab is-active" role="tab" aria-selected="true" data-tab="today">Today</button>
+          <button class="tickets-tab" role="tab" aria-selected="false" data-tab="tomorrow">Tomorrow</button>
+          <button class="tickets-tab" role="tab" aria-selected="false" data-tab="other">Other Date</button>
+        </div>
+
+        <!-- Ticket types -->
+        <div class="tickets-section">
+          <p class="tickets-section__label">Admission</p>
+
+          <div class="ticket-row">
+            <div class="ticket-row__info">
+              <p class="ticket-row__name">Adult</p>
+              <p class="ticket-row__price">$25.00 per person</p>
+            </div>
+            <div class="ticket-row__controls">
+              <button class="qty-btn" aria-label="Decrease adult tickets" data-action="decrease" data-target="adult" disabled>−</button>
+              <span class="qty-value" id="qty-adult" aria-live="polite" aria-atomic="true">0</span>
+              <button class="qty-btn" aria-label="Increase adult tickets" data-action="increase" data-target="adult">+</button>
+            </div>
+          </div>
+
+          <div class="ticket-row">
+            <div class="ticket-row__info">
+              <p class="ticket-row__name">Senior <span style="font-weight:400;font-size:0.875rem;color:#888">(65+)</span></p>
+              <p class="ticket-row__price">$18.00 per person</p>
+            </div>
+            <div class="ticket-row__controls">
+              <button class="qty-btn" aria-label="Decrease senior tickets" data-action="decrease" data-target="senior" disabled>−</button>
+              <span class="qty-value" id="qty-senior" aria-live="polite" aria-atomic="true">0</span>
+              <button class="qty-btn" aria-label="Increase senior tickets" data-action="increase" data-target="senior">+</button>
+            </div>
+          </div>
+
+          <div class="ticket-row">
+            <div class="ticket-row__info">
+              <p class="ticket-row__name">Student</p>
+              <p class="ticket-row__price">$12.00 per person</p>
+            </div>
+            <div class="ticket-row__controls">
+              <button class="qty-btn" aria-label="Decrease student tickets" data-action="decrease" data-target="student" disabled>−</button>
+              <span class="qty-value" id="qty-student" aria-live="polite" aria-atomic="true">0</span>
+              <button class="qty-btn" aria-label="Increase student tickets" data-action="increase" data-target="student">+</button>
+            </div>
+          </div>
+
+          <div class="ticket-row">
+            <div class="ticket-row__info">
+              <p class="ticket-row__name">Child <span style="font-weight:400;font-size:0.875rem;color:#888">(under 12)</span></p>
+              <p class="ticket-row__price">Free</p>
+            </div>
+            <div class="ticket-row__controls">
+              <button class="qty-btn" aria-label="Decrease child tickets" data-action="decrease" data-target="child" disabled>−</button>
+              <span class="qty-value" id="qty-child" aria-live="polite" aria-atomic="true">0</span>
+              <button class="qty-btn" aria-label="Increase child tickets" data-action="increase" data-target="child">+</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right: order summary (sticky on desktop) -->
+      <aside class="tickets-aside" aria-label="Order summary">
+        <div class="tickets-summary-card">
+          <p class="tickets-summary-card__heading">Order Summary</p>
+
+          <div class="summary-row">
+            <span class="summary-row__label">Subtotal</span>
+            <span class="summary-row__value" id="subtotal">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-row__label">Booking fee (5%)</span>
+            <span class="summary-row__value" id="booking-fee">$0.00</span>
+          </div>
+          <div class="summary-row summary-row--total">
+            <span class="summary-row__label">Total</span>
+            <span class="summary-row__value" id="total">$0.00</span>
+          </div>
+
+          <button class="btn-primary-full" id="checkoutBtn" disabled aria-disabled="true">
+            Continue to Payment
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+
+          <p class="summary-note">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+            </svg>
+            Secure checkout · Free cancellation
+          </p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
